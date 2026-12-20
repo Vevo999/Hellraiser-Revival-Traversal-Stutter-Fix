@@ -1,0 +1,87 @@
+Clive Barker's Hellraiser: Revival - Traversal Stutter Fix 1.72 - Linux / Steam Deck
+Tutorial (English)
+=====================================================================
+
+WHAT IT IS
+A DLL (dsound.dll) for Hellraiser: Revival (Steam, Unreal Engine 5.6) that removes the hitches while
+moving through the map and through loading areas, improves texture streaming, raises LOD, reduces pop-in
+and lowers frame time. Works on any PC: values marked "auto" in the ini are chosen from your video memory,
+CPU threads, RAM and GPU brand (NVIDIA, AMD, Intel). No UE4SS needed (it also works alongside UE4SS mods).
+
+WHAT IT DOES
+- Map-change doors: from ~5.3 s down to ~1.7 s. The loading screen no longer waits for the game's manual
+  stop signal (it closes as soon as the map is loaded) and the mod no longer asks for extra shader
+  precompilation during the map change. [Door] section in the ini: Mode=2 (default), Mode=1 (only drops the
+  minimum time), Mode=0 (measure only).
+- Real-time sky light capture done one cube face per frame: no more 20-30 ms sky hitches.
+- Fixes the ~75 ms hitch about 2 minutes into every session: Unreal's PSO cache deleted hundreds of unused
+  pipelines in the video driver at once, every 60 s. The cache no longer purges them.
+- Engine settings applied in the game's memory with console priority (they win over Engine.ini, other mods
+  and the game menu): areas load in small slices, no full garbage collection after each area.
+  Every name was checked in the game's exe.
+- Adaptive loading budget: ~45% of the real frame time; backs off for 1 s after a hitch; raised to 25 ms
+  while the game is stalled on a loading door/screen, so loads finish sooner.
+- Unreal's async loading thread on from the first start.
+- Textures: fixed pool sized from VRAM (half, 1.5 to 16 GB), uploads spread over frames, no blurry
+  textures when turning the camera. Render target and video memory pools sized from VRAM.
+- Higher LOD and less pop-in: longer draw and LOD distances for objects, foliage and characters (high with
+  10 GB of VRAM or more, medium with 8 GB, game default below that), and distant World Partition models
+  (HLOD) warmed up a few frames before they appear.
+- Large memory blocks freed on a background thread; GameThread, RenderThread and RHIThread above normal
+  priority; timer at 0.5 ms.
+- No FPS limiter of its own (optional in the ini, [FpsLimit]); NVIDIA Reflex is left to the game menu.
+- No motion blur, no chromatic aberration, no film grain; 16x anisotropic filtering.
+- The game's own PSO cache no longer logs every new PSO or saves every 30 s mid-game.
+- Prewarm: the mod learns which parts of the game files each door reads and, on the next game starts,
+  reads them in the background (low priority) into Windows' RAM cache. Ships with the early-game doors already
+  learned (HellraiserStutterFix.warm). [Prewarm] section of the ini.
+- Crash guard: if the game closes on its own within the first 90 s two starts in a row, the next start runs in
+  SAFE MODE (no Engine.ini lines, no prewarm, no door hook). Delete HellraiserStutterFix.guard to return to
+  the full mod. Closing the game normally does not count.
+- RECOMMENDED: use it together with Ultra+ and SCSKiller (made for the three to work together, no conflicts).
+  This mod handles the engine, doors, loading, streaming, LOD and prewarming; Ultra+ handles image quality and
+  lighting (and its native fixes); SCSKiller handles shaders/PSOs and GPU memory.
+  Different files in the Win64 folder (dsound.dll, UE4SS/Ultra+ dwmapi.dll, SCSKiller d3d12.dll).
+  The mod detects Ultra+ on its own and leaves what Ultra+ controls to it (Reflex, VSync, fog...). If another
+  mod changes one of this mod's settings, this mod leaves it to them (no tug of war) - except the image
+  choices (no motion blur, film grain or chromatic aberration, 16x aniso), which come back if the game or
+  another mod changes them. With SCSKiller in the folder, D3D12 memory is left to it; the mod turns NVIDIA
+  Aftermath off and stops Unreal from deleting PSOs. Tips: in SCSKiller keep "Record while I play" and
+  "Traversal stutter fix" on and click "Compile" now and then; in UltraPlusConfig.ini use MotionBlur=0,
+  FilmGrain=off and ChromaticAberration=off. [UltraPlus] section of the ini.
+- Log with average ms, 1% low, p99 and each hitch (HellraiserStutterFix.log).
+
+SETTINGS
+Everything is in HellraiserStutterFix.ini (comments in Portuguese). 1 = on, 0 = off, a line starting with ;
+is off. To force a value, replace "auto" with a number. Want motion blur, grain or chromatic aberration
+back? Put ; at the start of that line. Weak GPU and the higher LOD costs too much? Put ; on the
+r.ViewDistanceScale, r.StaticMeshLODDistanceScale, foliage.LODDistanceScale and r.SkeletalMeshLODBias lines.
+
+This is the Linux and Steam Deck version: the game runs through Proton, so the mod is the same Windows DLL,
+loaded by Proton. Proton 9 or newer (or GE-Proton) is recommended.
+
+INSTALL
+1. Extract this zip.
+2. Steam > right-click the game > Manage > Browse local files.
+3. Copy the "Hellraiser" folder of the zip into the game folder and merge. The files end up in
+   Hellraiser/Binaries/Win64/ next to Hellraiser-Win64-Shipping.exe: dsound.dll, HellraiserStutterFix.ini
+4. Steam > right-click the game > Properties > General > Launch options, paste:
+   WINEDLLOVERRIDES="dsound=n,b" %command%
+   (Proton only loads a game's own dsound.dll with this line. If you already have launch options, put
+   this WINEDLLOVERRIDES before them; with several DLLs: WINEDLLOVERRIDES="dsound,dxgi=n,b" %command%)
+5. Start the game. Everything applies from the first start.
+6. Check HellraiserStutterFix.log in Hellraiser/Binaries/Win64: "init: engine tick hooked" and
+   "engine: N of N settings applied". If there is no log, the launch option is missing.
+
+STEAM DECK
+On the Deck the "auto" values keep the game's own settings for video memory and LOD (it shares memory
+with the system), so it only gets the stutter fixes, the loading changes and the visual changes.
+The game's settings file is inside the Proton prefix:
+steamapps/compatdata/<game id>/pfx/drive_c/users/steamuser/AppData/Local/Hellraiser/Saved/Config/Windows/Engine.ini
+
+UNINSTALL
+1. Delete from Hellraiser/Binaries/Win64: dsound.dll, HellraiserStutterFix.ini, HellraiserStutterFix.state, HellraiserStutterFix.warm, HellraiserStutterFix.guard,
+   HellraiserStutterFix.log, HellraiserStutterFix.prev.log
+2. Remove the WINEDLLOVERRIDES launch option.
+3. In the Engine.ini above, delete everything from "; HellraiserStutterFix begin" to
+   "; HellraiserStutterFix end" (backup: Engine.ini.hrfix.bak).

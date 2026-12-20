@@ -1,0 +1,6 @@
+Build (Linux, mingw-w64):
+  python3 makes default_ini.h from HellraiserStutterFix.ini (byte array default_ini / default_ini_len)
+  x86_64-w64-mingw32-g++ -O2 -std=c++17 -shared -o dsound.dll main.cpp dsound.def -static -static-libgcc -static-libstdc++ -s -luuid
+Engine addresses (Hellraiser-Win64-Shipping.exe, 200253384 bytes, UE 5.6):
+  UGameEngine::Tick RVA 0x4042fa0 (vtable slot at RVA 0x940b970), IConsoleManager::SetupSingleton 0x13df6e0,
+  Singleton 0xb46d7d0. FConsoleManager vtable: [24] FindConsoleVariable. IConsoleVariable: [3] GetFlags, [21] Set, [25] GetFloat.
