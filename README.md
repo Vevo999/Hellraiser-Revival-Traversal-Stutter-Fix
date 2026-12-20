@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Hellraiser: Revival - Traversal Stutter Fix" width="100%">
+  <img src="assets/banner.jpg" alt="Hellraiser: Revival - Traversal Stutter Fix" width="100%">
 </p>
 
 <p align="center">
