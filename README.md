@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Vevo999/Hellraiser-Revival-Traversal-Stutter-Fix/releases/latest"><img src="https://img.shields.io/badge/download-v1.72-c8261e?style=for-the-badge" alt="Download"></a>
+  <a href="https://github.com/Vevo999/Hellraiser-Revival-Traversal-Stutter-Fix/tree/main/download"><img src="https://img.shields.io/badge/download-v1.72-c8261e?style=for-the-badge" alt="Download"></a>
   <img src="https://img.shields.io/badge/Unreal%20Engine-5.6-222?style=for-the-badge" alt="UE 5.6">
   <img src="https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20Steam%20Deck-eebe5f?style=for-the-badge&labelColor=222" alt="Platforms">
 </p>
@@ -51,10 +51,10 @@ Also included:
 
 ## Download
 
-Get the latest version on the **[Releases page](https://github.com/Vevo999/Hellraiser-Revival-Traversal-Stutter-Fix/releases/latest)**:
+- ⬇️ **[Windows (zip)](https://github.com/Vevo999/Hellraiser-Revival-Traversal-Stutter-Fix/raw/main/download/Hellraiser-Revival-Traversal-Stutter-Fix-1.72-Windows.zip)**
+- ⬇️ **[Linux / Steam Deck (zip)](https://github.com/Vevo999/Hellraiser-Revival-Traversal-Stutter-Fix/raw/main/download/Hellraiser-Revival-Traversal-Stutter-Fix-1.72-Linux-SteamDeck.zip)** (same DLL, tutorial with the Proton launch option)
 
-- `...Windows.zip` for Windows
-- `...Linux & Steam Deck.zip` for Linux / Steam Deck (same DLL, tutorial with the Proton launch option)
+All versions are in the [`download/`](https://github.com/Vevo999/Hellraiser-Revival-Traversal-Stutter-Fix/tree/main/download) folder.
 
 ## Install on Windows
 
@@ -164,10 +164,10 @@ Também inclui:
 
 ## Download
 
-Baixe a última versão na **[página de Releases](https://github.com/Vevo999/Hellraiser-Revival-Traversal-Stutter-Fix/releases/latest)**:
+- ⬇️ **[Windows (zip)](https://github.com/Vevo999/Hellraiser-Revival-Traversal-Stutter-Fix/raw/main/download/Hellraiser-Revival-Traversal-Stutter-Fix-1.72-Windows.zip)**
+- ⬇️ **[Linux / Steam Deck (zip)](https://github.com/Vevo999/Hellraiser-Revival-Traversal-Stutter-Fix/raw/main/download/Hellraiser-Revival-Traversal-Stutter-Fix-1.72-Linux-SteamDeck.zip)** (mesma DLL, tutorial com a opção do Proton)
 
-- `...Windows.zip` para Windows
-- `...Linux & Steam Deck.zip` para Linux / Steam Deck (mesma DLL, tutorial com a opção do Proton)
+Todas as versões ficam na pasta [`download/`](https://github.com/Vevo999/Hellraiser-Revival-Traversal-Stutter-Fix/tree/main/download).
 
 ## Instalar no Windows
 
