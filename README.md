@@ -8,6 +8,8 @@
   <img src="https://img.shields.io/badge/Windows%20%7C%20Linux%20%7C%20Steam%20Deck-eebe5f?style=for-the-badge&labelColor=222" alt="Platforms">
 </p>
 
+<h3 align="center">⚡ Recommended: use it with <b>SCSKiller</b> to compile the shaders<br>⚡ Recomendado: use junto com o <b>SCSKiller</b> para compilar as shaders</h3>
+
 <p align="center">
   <b><a href="#english">English</a></b> &nbsp;•&nbsp; <b><a href="#português">Português (Brasil)</a></b>
 </p>
