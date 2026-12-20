@@ -20,6 +20,10 @@
 
 Works on any PC: every setting marked `auto` adapts to your video memory, CPU, RAM and GPU brand (NVIDIA, AMD, Intel). No UE4SS needed, and it works together with **Ultra+** and **SCSKiller**.
 
+> [!IMPORTANT]
+> **Use it with SCSKiller to compile the shaders.** This mod fixes traversal (rooms, doors, streaming, LOD) and leaves shader/PSO compilation to **SCSKiller** (`d3d12.dll`), so the two together remove both kinds of stutter.
+> In the SCSKiller app turn on **"Record while I play"** and **"Traversal stutter fix"**, play normally, and after a session click **"Compile"**. The shaders you hit are then compiled ahead of time and stop stuttering the next time. Repeat now and then as you reach new areas.
+
 ## What it improves
 
 | Problem in the original game | What the mod does |
@@ -78,7 +82,7 @@ All versions are in the [`download/`](https://github.com/Vevo999/Hellraiser-Revi
    ```
 3. Start the game. Proton 9 or newer (or GE-Proton) recommended. With less than 3 GB of VRAM (e.g. Steam Deck) the `auto` values keep the game's own values.
 
-## Recommended: the full combo (this mod + Ultra+ + SCSKiller)
+## Recommended: SCSKiller for shaders (+ Ultra+ optional)
 
 The three mods are made to work together, each with its own job and its own file in `Win64`:
 
@@ -132,6 +136,10 @@ Engine settings are applied in the game's memory through the console manager (vt
 **Uma única DLL (`dsound.dll`) para _Clive Barker's Hellraiser: Revival_ (Steam, Unreal Engine 5.6) que tira os engasgos ao andar pelo mapa, entrar nas salas e passar pelas portas de carregamento.** Também melhora o streaming de texturas, aumenta o LOD, reduz o pop-in e baixa o ms por quadro.
 
 Funciona em qualquer PC: todo ajuste marcado como `auto` se adapta à memória de vídeo, processador, RAM e marca da placa (NVIDIA, AMD, Intel). Não precisa de UE4SS, e funciona junto com o **Ultra+** e o **SCSKiller**.
+
+> [!IMPORTANT]
+> **Use junto com o SCSKiller para compilar as shaders.** Este mod corrige a travessia (salas, portas, streaming, LOD) e deixa a compilação de shaders/PSOs com o **SCSKiller** (`d3d12.dll`), então os dois juntos tiram os dois tipos de engasgo.
+> No app do SCSKiller ligue **"Gravar enquanto eu jogo"** e a **"Correção de engasgos de travessia"**, jogue normalmente e, depois da sessão, clique em **"Compilar"**. As shaders que apareceram ficam compiladas antes e não engasgam mais na próxima vez. Repita de vez em quando, conforme chegar em áreas novas.
 
 ## O que melhora
 
@@ -191,7 +199,7 @@ Todas as versões ficam na pasta [`download/`](https://github.com/Vevo999/Hellra
    ```
 3. Abra o jogo. Recomendado Proton 9 ou mais novo (ou GE-Proton). Com menos de 3 GB de VRAM (ex.: Steam Deck) os valores `auto` mantêm os do jogo.
 
-## Recomendado: a combinação completa (este mod + Ultra+ + SCSKiller)
+## Recomendado: SCSKiller para as shaders (+ Ultra+ opcional)
 
 Os três mods foram feitos para trabalhar juntos, cada um com sua parte e seu próprio arquivo na `Win64`:
 
